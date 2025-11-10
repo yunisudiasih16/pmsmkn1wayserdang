@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarasehan Pembelajaran Mendalam - SMKN 1 Way SerDang</title>
+    
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Memuat font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Menggunakan font Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Efek gradien halus untuk header (BIRU) */
+        .header-gradient {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); /* Biru Tailwind: blue-500 ke blue-700 */
+        }
+        
+        /* Styling untuk Navigasi */
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0 0.5rem; /* Padding responsif */
+            border-bottom: 4px solid transparent;
+            font-size: 0.875rem; /* Ukuran font responsif */
+            font-weight: 700; /* Ditebalkan */
+            color: #4B5563; /* text-gray-600 */
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-link:hover {
+            color: #2563EB; /* text-blue-700, disesuaikan dengan gradien biru baru */
+            border-bottom-color: #BFDBFE; /* border-blue-200 */
+        }
+        .nav-link.active-link {
+            border-bottom-color: #2563EB; /* border-blue-700 */
+            color: #2563EB;
+            font-weight: 700;
+        }
+
+        /* == ANIMASI BARU == */
+
+        /* 1. Animasi Cover (Header) */
+        #main-header {
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        /* 2. Animasi Sub Cover (Konten di dalam Header) */
+        .sub-cover-content {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        /* 3. Animasi Menu (Navbar) */
+        #main-nav {
+            transform: translateY(-100%);
+            transition: transform 0.6s ease-out;
+        }
+
+        /* Animasi untuk perpindahan halaman */
+        .page-content {
+            animation: fadeInPage 0.5s ease-out;
+        }
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Styling untuk list */
+        .content-list {
+            list-style-type: disc;
+            list-style-position: inside;
+            padding-left: 0.5rem;
+            space-y: 2;
+        }
+        .content-list li {
+            padding-left: 0.5rem;
+        }
+
+        /* Styling untuk Sub-Navigasi (di Halaman Materi) */
+        .sub-nav-link {
+            padding: 0.5rem 1rem;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            color: #4B5563; /* text-gray-600 */
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .sub-nav-link:hover {
+            color: #2563EB; /* text-blue-700 */
+        }
+        .sub-nav-link.active-sub-link {
+            color: #2563EB;
+            border-bottom-color: #2563EB;
+        }
+
+        /* Animasi untuk tombol Microsite PM dan Absensi */
+        /* Mengganti animasi pulse-shadow (spesifik biru) dengan pulse-grow (netral) */
+        @keyframes pulse-grow {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        .blinking-button {
+            animation: pulse-grow 1.5s infinite ease-in-out;
+            transform-origin: center;
+        }
+
+    </style>
+</head>
+<body class="bg-blue-50 text-gray-800">
+
+    <!-- Header -->
+    <header id="main-header" class="header-gradient text-white p-8 md:p-12 shadow-xl rounded-b-2xl mb-0">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 id="main-title" class="text-3xl md:text-5xl font-bold mb-3 overflow-hidden whitespace-nowrap inline-block"></h1>
+            
+            <!-- Garis pemisah 1 (animasi setelah typing) -->
+            <div class="w-24 h-1 bg-white mx-auto my-4 rounded"></div>
+            
+            <!-- Sub-konten header -->
+            <h2 class="text-xl md:text-2xl font-light sub-cover-content">SMKN 1 Way Serdang, Mesuji - Selasa, 04 November 2025</h2>
+            
+            <!-- Garis pemisah 2 (animasi belakangan) -->
+            <div class="w-full max-w-lg h-px bg-blue-200 opacity-50 mx-auto mt-6 mb-4 sub-cover-content"></div>
+
+            <p class="mt-4 text-md md:text-lg max-w-3xl mx-auto text-blue-100 sub-cover-content">
+                <i>Selamat datang! Laman ini digunakan untuk memetakan dan memahami alur kerja sebuah proyek Pembelajaran Mendalam, implementasi, dan refleksi pembelajaran mendalam di SMK Negeri 1 Way Serdang Kabupaten Mesuji.</i>
+            </p>
+            <p class="mt-2 text-md md:text-lg max-w-3xl mx-auto text-blue-100 sub-cover-content">
+                <i>(Yuni Sudiasih, S.Sos., M.Pd. - 081279520708)</i>
+            </p>
+        </div>
+    </header>
+
+    <!-- Navigasi (Menu) -->
+    <nav id="main-nav" class="bg-yellow-300 shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+            <div class="flex justify-center h-16">
+                <!-- Menu Items -->
+                <div class="flex space-x-2 md:space-x-8 overflow-x-auto py-4">
+                    <!-- Link Beranda dihapus -->
+                    <a href="#" class="nav-link active-link" data-page="tujuan">Tujuan</a>
+                    <a href="#" class="nav-link" data-page="pahami">Pahami</a>
+                    <a href="#" class="nav-link" data-page="aplikasi">Aplikasikan</a>
+                    <a href="#" class="nav-link" data-page="refleksi">Refleksi</a>
+                    <a href="#" class="nav-link" data-page="unggah-tugas">Hasil</a>
+                    <a href="#" class="nav-link" data-page="absensi">Absensi</a>
+                    <a href="#" class="nav-link" data-page="pengembang">Pengembang</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Konten Utama (Halaman-halaman) -->
+    <main class="max-w-7xl mx-auto p-4 md:p-8">
+
+        <!-- Halaman 1: Tujuan -->
+        <section id="tujuan" class="page-content hidden">
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Tujuan Sarasehan</h3>
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 text-gray-700 space-y-4 text-lg font-semibold">
+                <p class="text-xl font-bold">Setelah mengikuti sarasehan ini, peserta diharapkan mampu:</p>
+                <ul class="content-list text-lg font-semibold">
+                    <li>Meningkatkan kompetensi guru dalam merancang dan menerapkan pembelajaran mendalam.</li>
+                    <li>Menciptakan lulusan SMK yang lebih kompeten, kritis, dan siap kerja sesuai tuntutan DUDI.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Halaman 2: Pahami (Materi) (dengan Sub-Menu) -->
+        <section id="pahami" class="page-content hidden">
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Pahami Materi</h3>
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 text-gray-700 space-y-4">
+                
+                <!-- Sub-Navigasi Materi -->
+                <div class="flex border-b border-gray-300 mb-6">
+                    <button class="sub-nav-link active-sub-link" data-subpage="paparan">Paparan PM</button>
+                    <button class="sub-nav-link" data-subpage="rpm">RPM</button>
+                    <button class="sub-nav-link" data-subpage="penilaian">Rancangan Penilaian</button>
+                </div>
+
+                <!-- Konten Sub-Halaman Materi -->
+                <div id="paparan" class="sub-page-content">
+                    <p class="text-lg mb-6">Materi utama untuk Paparan Pembelajaran Mendalam dapat diakses langsung melalui microsite di bawah ini.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a id="microsite-button" href="https://s.id/adeeplearning" target="_blank" class="flex-1 text-center px-8 py-4 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 transition-colors text-lg">
+                            Microsite PM
+                        </a>
+                        <a id="bahan-tayang-button" href="https://www.canva.com/design/DAG3g7Z-kIw/ZePfgdOWvebzsTGzvtVB4w/view?utm_content=DAG3g7Z-kIw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h243f03045b" target="_blank" class="flex-1 text-center px-8 py-4 bg-red-600 text-white font-bold rounded-lg shadow-md hover:bg-red-700 transition-colors text-lg">
+                            Bahan Tayang
+                        </a>
+                    </div>
+                </div>
+
+                <div id="rpm" class="sub-page-content hidden">
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Rencana Pembelajaran Mendalam (RPM)</h4>
+                    <p class="mb-6">Bagian ini berisi contoh-contoh RPM untuk menyusun RPM Anda sendiri.</p>
+                    <!-- Tombol Generator RPM dipindahkan ke halaman Aplikasikan -->
+                    <a id="contoh-rpm-button" href="https://drive.google.com/drive/folders/103vg1ytCeNmqPFsTEu8utA39PIyZcTaz?usp=sharing" target="_blank" class="inline-block px-8 py-4 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 transition-colors text-lg">
+                        Lihat Contoh RPM
+                    </a>
+                </div>
+
+                <div id="penilaian" class="sub-page-content hidden">
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Rancangan Penilaian</h4>
+                    <p class="mb-6">Berikut adalah berbagai instrumen dan rubrik penilaian yang dapat digunakan dalam Pembelajaran Mendalam.</p>
+                    <a id="penilaian-button" href="https://drive.google.com/drive/folders/1vswXvwNnm36nhmUpikKGtcNLmla67o_u?usp=sharing" target="_blank" class="inline-block px-8 py-4 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 transition-colors text-lg">
+                        Buka Rancangan Penilaian
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Halaman 3: Aplikasi -->
+        <section id="aplikasi" class="page-content hidden">
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Aplikasikan</h3>
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 text-gray-700 space-y-4">
+                <p class="text-lg font-semibold mb-4">Pada tahapan ini silakan peserta workshop dapat merancang RPM dilengkapi dengan bahan ajar dan rancangan penilaian.</p>
+                <p class="text-lg font-semibold mb-6">Gunakan alat bantu (generator) di bawah ini untuk mempermudah penyusunan RPM Anda.</p>
+                <a id="generator-rpm-button" href="https://s.id/GeneratorPerencanaanPembelajaranPM" target="_blank" class="inline-block px-8 py-4 bg-gray-600 text-white font-bold rounded-lg shadow-md hover:bg-gray-700 transition-colors text-lg">
+                    Buka Generator RPM
+                </a>
+            </div>
+        </section>
+
+        <!-- Halaman 4: Refleksi -->
+        <section id="refleksi" class="page-content hidden">
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Lembar Refleksi</h3>
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 text-gray-700 space-y-4">
+                <p class="font-bold">Mari kita berhenti sejenak dan merefleksikan apa yang telah kita pelajari. Coba jawab pertanyaan berikut dalam hati atau di catatan Anda:</p>
+                <ul class="content-list font-bold">
+                    <li>Apa satu hal baru yang paling menarik yang saya pelajari hari ini?</li>
+                    <li>Bagaimana saya bisa menghubungkan materi Pembelajaran Mendalam ini dengan mata pelajaran atau proyek yang saya ampu/kerjakan di SMK?</li>
+                    <li>Apa tantangan terbesar yang saya bayangkan akan dihadapi saat mencoba menerapkan ini?</li>
+                    <li>Langkah kecil apa yang bisa saya lakukan setelah workshop ini untuk mulai mengimplementasikan ide saya?</li>
+                </ul>
+                <p class="mt-4 font-bold">Anda juga dapat membagikan refleksi Anda di tautan Padlet/Jamboard berikut:</p>
+                <a id="refleksi-button" href="https://padlet.com/yunisudiasih11/ketik-topik-diskusi-di-sini-9bw24whk2artl6mu" target="_blank" class="inline-block px-6 py-3 bg-blue-600 text-white font-medium rounded-lg shadow-md hover:bg-blue-700 transition-colors">
+                    Bagikan Refleksi Anda di Sini
+                </a>
+            </div>
+        </section>
+        
+        <!-- Halaman 5: Unggah Tugas (BARU) -->
+        <section id="unggah-tugas" class="page-content hidden">
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Hasil</h3>
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 text-center">
+                <p class="text-lg text-gray-700 mb-6">Silakan unggah hasil RPM Anda yang telah dirancang.</p>
+                <a id="unggah-tugas-button" href="https://drive.google.com/drive/folders/1oFcoHWNzwQ91zWISuYB6iBT-yT7oEvid?usp=sharing" target="_blank" class="inline-block px-8 py-4 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors text-lg">
+                    Buka Tautan Pengumpulan Tugas
+                </a>
+            </div>
+        </section>
+
+        <!-- Halaman 5: Absensi (Sekarang Halaman 6) -->
+        <section id="absensi" class="page-content hidden">
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Absensi</h3>
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 text-center">
+                <p class="text-lg text-gray-700 mb-6">Terima kasih atas partisipasi Anda! Silakan isi daftar hadir dan formulir umpan balik melalui tautan di bawah ini.</p>
+                <a id="absensi-button" href="https://forms.zohopublic.com/yunisudiasih16/form/WorkshopPembelajaranMendalambagiGuruSMKN1WaySerdan/formperma/IF7omIFcChCgvSY5py23HDUeTuanIIz-wpy4W79KS0g" target="_blank" class="inline-block px-8 py-4 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 transition-colors text-lg">
+                    Buka Formulir Absensi & Umpan Balik
+                </a>
+            </div>
+        </section>
+
+        <!-- Halaman 6: Pengembang (Sekarang Halaman 7) -->
+        <section id="pengembang" class="page-content hidden">
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Profil Pengembang</h3>
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 text-gray-700 space-y-4">
+                <p>Halaman ini didedikasikan untuk tim yang membuat dan mengkurasi konten website ini.</p>
+                <ul class="content-list">
+                    <li><b>Asisten AI (Pengembang Awal):</b> Bertanggung jawab untuk generasi kode HTML, CSS, dan JavaScript awal serta struktur dasar website.</li>
+                    <li><b>Yuni Sudiasih, S.Sos., M.Pd. (Kurator & Editor):</b> Bertanggung jawab untuk kustomisasi konten, penambahan materi, penyematan tautan, dan penyesuaian fungsionalitas untuk kebutuhan sarasehan.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center p-6 mt-10 rounded-t-2xl">
+        <p class="text-sm">&copy; 2025 SMK Negeri 1 Way Serdang - Disiapkan untuk Sarasehan Pembelajaran Mendalam</p>
+        <p class="text-xs mt-2 text-gray-400">dibuat oleh Asisten AI dan dimodifikasi oleh Yuni Sudiasih, S.Sos., M.Pd. (081279520708)</p>
+    </footer>
+
+    <script>
+        // Animasi Teks untuk Judul Utama (Typing Effect)
+        const titleElement = document.getElementById('main-title');
+        const titleText = "Sarasehan Pembelajaran Mendalam";
+        let i = 0;
+        let typingSpeed = 70; // Kecepatan ketikan dalam ms
+
+        function typeWriter() {
+            if (titleElement && i < titleText.length) {
+                titleElement.innerHTML += titleText.charAt(i);
+                i++;
+                setTimeout(typeWriter, typingSpeed);
+            } else if (titleElement) { // Typing selesai
+                // Setelah selesai mengetik, sedikit jeda lalu mulai animasi garis bawah
+                setTimeout(() => {
+                    const line = document.querySelector('.header-gradient .w-24');
+                    if (line) {
+                        line.style.transition = 'width 0.8s ease-out, opacity 0.8s ease-out';
+                        line.style.width = '24rem'; // Lebarkan garis
+                        line.style.opacity = '1'; // Tampilkan garis
+                    }
+                }, 300); // Jeda sebelum garis muncul
+
+                // Animasi Sub Cover (Konten Header)
+                setTimeout(() => {
+                    const subCoverItems = document.querySelectorAll('.sub-cover-content');
+                    subCoverItems.forEach((item, index) => {
+                        // Beri jeda sedikit antar elemen
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, index * 150); // Masing-masing item muncul dengan jeda 150ms
+                    });
+                }, 500); // Mulai setelah 500ms dari selesainya ketikan
+
+                // Animasi Menu (Navbar)
+                setTimeout(() => {
+                    const nav = document.getElementById('main-nav');
+                    if (nav) {
+                        nav.style.transform = 'translateY(0)';
+                    }
+                }, 800); // Muncul setelah sub cover mulai muncul
+            }
+        }
+        
+        // Logika Navigasi Halaman
+        function setupNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pageContents = document.querySelectorAll('.page-content');
+            
+            if (navLinks.length === 0 || pageContents.length === 0) return;
+
+            // Tampilkan 'tujuan' secara default (menggantikan 'beranda')
+            const defaultPage = document.getElementById('tujuan');
+            if (defaultPage) {
+                 defaultPage.classList.remove('hidden');
+            } else {
+                // Fallback jika halaman tujuan tidak ada
+                if (pageContents.length > 0) {
+                    pageContents[0].classList.remove('hidden');
+                }
+            }
+            
+            // Logika untuk tombol berkedip saat 'Tujuan' aktif
+            const activeNavLinkOnLoad = document.querySelector('.nav-link.active-link');
+            if (activeNavLinkOnLoad && activeNavLinkOnLoad.getAttribute('data-page') === 'tujuan') {
+                // Tidak ada tombol berkedip di halaman 'tujuan', jadi aman
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetPage = link.getAttribute('data-page');
+                    
+                    if (!targetPage) return;
+
+                    // Sembunyikan semua halaman
+                    pageContents.forEach(page => {
+                        page.classList.add('hidden');
+                    });
+
+                    // Hapus statusaktif dari semua link
+                    navLinks.forEach(navLink => {
+                        navLink.classList.remove('active-link');
+                    });
+
+                    // Tampilkan halaman yang dituju
+                    const targetElement = document.getElementById(targetPage);
+                    if (targetElement) {
+                        targetElement.classList.remove('hidden');
+                    }
+
+                    // Tambahkan status aktif ke link yang diklik
+                    link.classList.add('active-link');
+
+                    // (Opsional) Scroll ke atas halaman
+                    window.scrollTo(0, 0);
+
+                    // LOGIKA BARU UNTUK ANIMASI TOMBOL (Refleksi & Absensi)
+                    // Hapus semua blink dulu
+                    document.getElementById('absensi-button')?.classList.remove('blinking-button');
+                    document.getElementById('refleksi-button')?.classList.remove('blinking-button');
+                    document.getElementById('unggah-tugas-button')?.classList.remove('blinking-button'); /* BARU DITAMBAHKAN */
+                    document.getElementById('microsite-button')?.classList.remove('blinking-button');
+                    document.getElementById('bahan-tayang-button')?.classList.remove('blinking-button'); /* Ditambahkan */
+                    document.getElementById('contoh-rpm-button')?.classList.remove('blinking-button');
+                    document.getElementById('generator-rpm-button')?.classList.remove('blinking-button');
+                    document.getElementById('penilaian-button')?.classList.remove('blinking-button');
+                    
+                    // Tambahkan blink ke tombol yang relevan di halaman yang aktif
+                    if (targetPage === 'absensi') {
+                        document.getElementById('absensi-button')?.classList.add('blinking-button');
+                    } else if (targetPage === 'refleksi') {
+                        document.getElementById('refleksi-button')?.classList.add('blinking-button');
+                    } else if (targetPage === 'unggah-tugas') { /* BARU DITAMBAHKAN */
+                        document.getElementById('unggah-tugas-button')?.classList.add('blinking-button');
+                    } else if (targetPage === 'aplikasi') { 
+                        document.getElementById('generator-rpm-button')?.classList.add('blinking-button');
+                    } else if (targetPage === 'pahami') {
+                         // Juga cek sub-tab default saat pindah ke Pahami
+                        const activeSubLink = document.querySelector('.sub-nav-link.active-sub-link');
+                        if (activeSubLink) {
+                            const activeSubPage = activeSubLink.getAttribute('data-subpage');
+                            
+                            // Logika khusus untuk 'paparan' karena id-nya 'microsite-button'
+                            if (activeSubPage === 'paparan') {
+                                document.getElementById('microsite-button')?.classList.add('blinking-button');
+                                document.getElementById('bahan-tayang-button')?.classList.add('blinking-button'); /* Ditambahkan */
+                            } else if (activeSubPage === 'rpm') {
+                                document.getElementById('contoh-rpm-button')?.classList.add('blinking-button');
+                                /* 'generator-rpm-button' dihapus dari sini */
+                            } else if (activeSubPage === 'penilaian') {
+                                document.getElementById('penilaian-button')?.classList.add('blinking-button');
+                            }
+                        }
+                    }
+                });
+            });
+        }
+
+        // Logika Navigasi SUB-MENU di Halaman Materi
+        function setupSubNavigation() {
+            const subNavLinks = document.querySelectorAll('.sub-nav-link');
+            const subPageContents = document.querySelectorAll('.sub-page-content');
+            
+            if (subNavLinks.length === 0 || subPageContents.length === 0) return;
+
+            // Cek status berkedip saat halaman dimuat
+            const activeNavLink = document.querySelector('.nav-link.active-link');
+            if (activeNavLink && activeNavLink.getAttribute('data-page') === 'pahami') {
+                const activeSubLink = document.querySelector('.sub-nav-link.active-sub-link');
+                if (activeSubLink) {
+                    const activeSubPage = activeSubLink.getAttribute('data-subpage');
+                    
+                    // Aktifkan tombol yang sesuai
+                    if(activeSubPage === 'paparan') {
+                         document.getElementById('microsite-button')?.classList.add('blinking-button');
+                         document.getElementById('bahan-tayang-button')?.classList.add('blinking-button'); /* Ditambahkan */
+                    } else if (activeSubPage === 'rpm') {
+                         document.getElementById('contoh-rpm-button')?.classList.add('blinking-button');
+                         /* 'generator-rpm-button' dihapus dari sini */
+                    } else if (activeSubPage === 'penilaian') {
+                        document.getElementById('penilaian-button')?.classList.add('blinking-button');
+                    }
+                }
+            }
+
+
+            subNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetSubPage = link.getAttribute('data-subpage');
+                    
+                    if (!targetSubPage) return;
+
+                    // Sembunyikan semua sub-halaman
+                    subPageContents.forEach(page => {
+                        page.classList.add('hidden');
+                    });
+
+                    // Hapus status aktif dari semua sub-link
+                    subNavLinks.forEach(navLink => {
+                        navLink.classList.remove('active-sub-link');
+                    });
+
+                    // Tampilkan sub-halaman yang dituju
+                    const targetElement = document.getElementById(targetSubPage);
+                    if (targetElement) {
+                        targetElement.classList.remove('hidden');
+                    }
+
+                    // Tambahkan status aktif ke link yang diklik
+                    link.classList.add('active-sub-link');
+
+                    // LOGIKA UNTUK ANIMASI TOMBOL:
+                    // Hapus semua blink dulu
+                    document.getElementById('microsite-button')?.classList.remove('blinking-button');
+                    document.getElementById('bahan-tayang-button')?.classList.remove('blinking-button'); /* Ditambahkan */
+                    document.getElementById('contoh-rpm-button')?.classList.remove('blinking-button');
+                    /* 'generator-rpm-button' dihapus dari sini */
+                    document.getElementById('penilaian-button')?.classList.remove('blinking-button');
+
+                    // Tambahkan blink ke tombol yang relevan di sub-halaman yang aktif
+                    if (targetSubPage === 'paparan') {
+                        document.getElementById('microsite-button')?.classList.add('blinking-button');
+                        document.getElementById('bahan-tayang-button')?.classList.add('blinking-button'); /* Ditambahkan */
+                    } else if (targetSubPage === 'rpm') {
+                        document.getElementById('contoh-rpm-button')?.classList.add('blinking-button');
+                        /* 'generator-rpm-button' dihapus dari sini */
+                    } else if (targetSubPage === 'penilaian') {
+                        document.getElementById('penilaian-button')?.classList.add('blinking-button');
+                    }
+                });
+            });
+        }
+
+        // Mulai animasi typing saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Animasi Cover (Header)
+            const header = document.getElementById('main-header');
+            if (header) {
+                // Memicu transisi CSS
+                header.style.opacity = '1';
+                header.style.transform = 'translateY(0)';
+            }
+
+            // 2. Mulai animasi header (typing, dll)
+            if (titleElement) {
+                typeWriter();
+                // Sembunyikan garis awal agar bisa dianimasikan
+                const line = document.querySelector('.header-gradient .w-24');
+                if (line) {
+                    line.style.width = '0';
+                    line.style.opacity = '0';
+                }
+            }
+
+            // Siapkan navigasi
+            setupNavigation();
+            
+            // Siapkan sub-navigasi
+            setupSubNavigation();
+
+            // Atur tombol absensi/refleksi berkedip jika halaman itu aktif saat dimuat
+            // (Halaman default adalah 'tujuan', jadi tidak perlu cek blink saat load)
+        });
+
+    </script>
+</body>
+</html>
